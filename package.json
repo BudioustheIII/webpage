@@ -1,0 +1,17 @@
+{
+  "name": "bud-is-a-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal developer status page for Bud — bud.is-a.dev",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}
