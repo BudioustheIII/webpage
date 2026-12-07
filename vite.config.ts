@@ -3,6 +3,7 @@ import { site } from "./site.config.ts";
 import { fetchAvatar, fetchSong, renderBody, renderHead, renderSitemap, type Song } from "./src/render.ts";
 
 function sitePlugin(): Plugin {
+  let base = "/";
   let avatar: Promise<Uint8Array | null> | undefined;
   const getAvatar = () => (avatar ??= fetchAvatar(site.avatarApi));
   let song: Promise<Song | null> | undefined;
@@ -19,17 +20,23 @@ function sitePlugin(): Plugin {
         res.end(bytes);
       });
     },
+    configResolved(config) {
+      base = config.base;
+    },
 
     transformIndexHtml: {
-      order: "pre",
-      async handler(html) {
-        const [bytes, track] = await Promise.all([getAvatar(), getSong()]);
-        const hasAvatar = bytes !== null;
-        return html
-          .replace("<!--site-head-->", renderHead(site, hasAvatar))
-          .replace("<!--site-body-->", renderBody(site, hasAvatar, track));
-      },
+    order: "pre",
+    async handler(html) {
+      const [bytes, track] = await Promise.all([getAvatar(), getSong()]);
+      const hasAvatar = bytes !== null;
+
+      return html
+        .replace("<!--site-head-->", renderHead(site, hasAvatar))
+        .replace("<!--site-body-->", renderBody(site, hasAvatar, track))
+        .replaceAll('src="/', `src="${base}`)
+        .replaceAll('href="/', `href="${base}`);
     },
+  },
 
     async generateBundle() {
       const bytes = await getAvatar();
@@ -40,6 +47,7 @@ function sitePlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: "/webpage/",
   plugins: [sitePlugin()],
   build: { target: "es2020" },
 });
