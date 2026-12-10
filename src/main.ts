@@ -1,8 +1,12 @@
 import { initMusic } from "./music.ts";
 import { initRain } from "./rain.ts";
+import { initNav, initReveal, initTimeline } from "./scroll.ts";
 
 initRain();
 initMusic();
+initNav();
+initReveal();
+initTimeline();
 
 const toggle = document.querySelector<HTMLButtonElement>("[data-toggle]");
 const drawer = document.querySelector<HTMLElement>("[data-drawer]");

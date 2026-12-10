@@ -19,9 +19,9 @@ const WIND_MAX = WIND_BASE + WIND_GUST;
 const DENSITY = 1 / 7000;
 
 const LAYERS: Layer[] = [
-  { share: 0.5, speed: 420, len: 18, width: 0.6, alpha: 0.1 },
-  { share: 0.33, speed: 680, len: 32, width: 0.9, alpha: 0.16 },
-  { share: 0.17, speed: 1050, len: 54, width: 1.2, alpha: 0.24 },
+  { share: 0.5, speed: 420, len: 22, width: 0.6, alpha: 0.4 },
+  { share: 0.33, speed: 680, len: 38, width: 0.8, alpha: 0.58 },
+  { share: 0.17, speed: 1050, len: 62, width: 1.1, alpha: 0.78 },
 ];
 
 const windAt = (t: number) =>
@@ -50,7 +50,7 @@ export function initRain(): void {
   };
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     w = canvas.clientWidth;
     h = canvas.clientHeight;
     canvas.width = Math.round(w * dpr);

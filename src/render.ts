@@ -1,7 +1,6 @@
+import type { Content } from "../content.config.ts";
 import type { Music, Site, Tab } from "../site.config.ts";
-
-const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-const esc = (value: string): string => value.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
+import { esc, renderFooter, renderHeroIntro, renderNav, renderSections } from "./sections.ts";
 
 export function renderHead(site: Site, hasAvatar: boolean): string {
   const url = `https://${site.domain}/`;
@@ -11,7 +10,10 @@ export function renderHead(site: Site, hasAvatar: boolean): string {
     "@type": "Person",
     name: site.name,
     jobTitle: site.role,
+    description: site.description,
     url,
+    sameAs: [site.github],
+    knowsAbout: ["Rust", "Luau", "Roblox Studio", "Tauri", "TypeScript", "JavaScript", "Systems programming", "Electronics"],
     ...(hasAvatar ? { image: `${url}avatar.png` } : {}),
   };
 
@@ -22,6 +24,7 @@ export function renderHead(site: Site, hasAvatar: boolean): string {
     `<link rel="canonical" href="${url}" />`,
     `<meta name="theme-color" content="#090909" />`,
     `<meta name="color-scheme" content="dark" />`,
+    `<script>document.documentElement.classList.add("js")</script>`,
     hasAvatar
       ? `<link rel="icon" href="/avatar.png" type="image/png" sizes="150x150" />`
       : `<link rel="icon" href="/favicon.svg" type="image/svg+xml" />`,
@@ -44,20 +47,22 @@ const renderRole = (role: string) =>
     .map((part, i) => `<span class="part">${i ? `<span class="sep">/</span> ` : ""}${esc(part)}</span>`)
     .join(" ");
 
-export function renderBody(site: Site, hasAvatar: boolean, song: Song | null): string {
+export function renderBody(site: Site, content: Content, hasAvatar: boolean, song: Song | null): string {
   const avatar = hasAvatar
     ? `<img src="/avatar.png" alt="" width="150" height="150" fetchpriority="high" />`
     : `<span class="avatar-fallback">${esc(site.name.charAt(0).toUpperCase())}</span>`;
 
   return `
 <div class="backdrop" aria-hidden="true">
-  <div class="dots"></div>
   <canvas class="rain" data-rain></canvas>
-  <div class="glow"></div>
+  <div class="frost"></div>
   <div class="grain"></div>
-</div>
-<main class="stage">
-  <article class="card" aria-labelledby="name">
+</div>${renderNav(site, hasAvatar)}
+<main>
+<section class="hero" id="top" aria-labelledby="name">
+<div class="glow" aria-hidden="true"></div>
+<div class="stage">
+  <article class="card">
     <div class="card-main">
       <div class="avatar">${avatar}</div>
       <div class="identity">
@@ -67,8 +72,10 @@ export function renderBody(site: Site, hasAvatar: boolean, song: Song | null): s
       ${site.tabs.length ? renderToggle() : ""}
     </div>
     ${site.tabs.length ? renderDrawer(site.tabs) : ""}
-  </article>
-</main>
+  </article>${renderHeroIntro(site, content)}
+</div>
+</section>${renderSections(content)}
+</main>${renderFooter(site)}
 ${song ? renderMusic(song) : ""}
 <noscript><style>.drawer{grid-template-rows:1fr}.drawer-inner{opacity:1}.toggle{display:none}.music{display:none}</style></noscript>`;
 }

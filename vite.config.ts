@@ -1,4 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
+import { content } from "./content.config.ts";
 import { site } from "./site.config.ts";
 import { fetchAvatar, fetchSong, renderBody, renderHead, renderSitemap, type Song } from "./src/render.ts";
 
@@ -31,8 +32,8 @@ function sitePlugin(): Plugin {
       const hasAvatar = bytes !== null;
 
       return html
-        .replace("<!--site-head-->", renderHead(site, hasAvatar))
-        .replace("<!--site-body-->", renderBody(site, hasAvatar, track))
+        .replace("</head>", () => `${renderHead(site, hasAvatar)}\n  </head>`)
+        .replace("<body>", () => `<body>${renderBody(site, content, hasAvatar, track)}`)
         .replaceAll('src="/', `src="${base}`)
         .replaceAll('href="/', `href="${base}`);
     },
