@@ -1,5 +1,6 @@
 import type { Content } from "../content.config.ts";
 import type { Music, Site, Tab } from "../site.config.ts";
+import { holly, renderBaubles, renderLights, santaHat } from "./christmas.ts";
 import { esc, renderFooter, renderHeroIntro, renderNav, renderSections } from "./sections.ts";
 
 export function renderHead(site: Site, hasAvatar: boolean): string {
@@ -54,17 +55,18 @@ export function renderBody(site: Site, content: Content, hasAvatar: boolean, son
 
   return `
 <div class="backdrop" aria-hidden="true">
-  <canvas class="rain" data-rain></canvas>
+  <canvas class="snow" data-snow></canvas>
   <div class="frost"></div>
   <div class="grain"></div>
 </div>${renderNav(site, hasAvatar)}
 <main>
 <section class="hero" id="top" aria-labelledby="name">
-<div class="glow" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>${renderBaubles()}${renderLights()}
 <div class="stage">
   <article class="card">
+    ${holly}
     <div class="card-main">
-      <div class="avatar">${avatar}</div>
+      <div class="avatar-wrap"><div class="avatar">${avatar}</div>${santaHat}</div>
       <div class="identity">
         <h1 id="name">${esc(site.name)}</h1>
         <p class="role">${renderRole(site.role)}</p>

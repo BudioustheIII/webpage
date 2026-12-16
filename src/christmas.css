@@ -1,0 +1,154 @@
+/* Seasonal decorations - markup in christmas.ts. */
+
+/* ---------- String lights across the top of the hero ---------- */
+
+.lights {
+  position: absolute;
+  top: calc(var(--nav-h) - 6px);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 90px;
+  overflow: hidden;
+  pointer-events: none;
+  animation: enter 0.7s var(--ease) 0.2s both;
+}
+
+.lights-svg {
+  display: block;
+  overflow: visible;
+}
+
+.lights .b-lit {
+  animation: shimmer var(--t, 3s) ease-in-out var(--d, 0s) infinite;
+}
+
+.lights .b--blink .b-lit {
+  animation: blink 5.5s ease-in-out var(--d, 0s) infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.84;
+  }
+}
+
+@keyframes blink {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  55%,
+  78% {
+    opacity: 0.08;
+  }
+}
+
+/* ---------- Hanging glass baubles in the hero ---------- */
+
+.baubles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bauble {
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: 1px;
+  height: var(--len);
+  background: linear-gradient(rgb(232 205 140 / 0.15), rgb(232 205 140 / 0.55));
+  transform-origin: top center;
+  animation: swing var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.bauble svg {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: auto;
+  overflow: visible;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.45));
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(2.6deg);
+  }
+  50% {
+    transform: rotate(-2.6deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .bauble:nth-child(2),
+  .bauble:nth-child(3) {
+    display: none;
+  }
+
+  .bauble {
+    height: calc(var(--len) * 0.7);
+  }
+
+  .bauble svg {
+    width: 40px;
+  }
+}
+
+/* ---------- Holly on the profile card ---------- */
+
+.card {
+  position: relative;
+}
+
+.holly {
+  position: absolute;
+  top: -20px;
+  right: -16px;
+  width: 78px;
+  height: auto;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+
+@media (max-width: 440px) {
+  .holly {
+    top: -16px;
+    right: -8px;
+    width: 62px;
+  }
+}
+
+/* ---------- Santa hat on the avatar ---------- */
+
+.avatar-wrap {
+  position: relative;
+  flex: none;
+}
+
+.santa-hat {
+  position: absolute;
+  left: 4%;
+  top: -40%;
+  width: 98%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.5));
+  transform: rotate(-10deg);
+  transform-origin: 45% 85%;
+  transition: transform 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.card:hover .santa-hat {
+  transform: rotate(-4deg) translateY(-1px);
+}

@@ -35,7 +35,7 @@ export const site = {
   ],
 
   music: {
-    youtube: "https://www.youtube.com/watch?v=nx32Ue0AAA0",
+    youtube: "https://www.youtube.com/watch?v=suoo5_h3KWU",
     loop: true,
     autoplay: true,
   } as Music | undefined,

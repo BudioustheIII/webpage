@@ -1,8 +1,8 @@
 import { initMusic } from "./music.ts";
-import { initRain } from "./rain.ts";
+import { initSnow } from "./snow.ts";
 import { initNav, initReveal, initTimeline } from "./scroll.ts";
 
-initRain();
+initSnow();
 initMusic();
 initNav();
 initReveal();
