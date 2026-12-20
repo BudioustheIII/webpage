@@ -48,7 +48,7 @@ function sitePlugin(): Plugin {
 }
 
 export default defineConfig({
-  base: "/webpage/",
+  base: "./",
   plugins: [sitePlugin()],
   build: { target: "es2020" },
 });
