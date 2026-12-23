@@ -42,6 +42,7 @@ This kicks anyone who joins wearing a blocked item and tells them the reason.
 
 ```luau
 --!strict
+-- hi guys
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
