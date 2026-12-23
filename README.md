@@ -4,6 +4,9 @@ Personal developer portfolio for Bud - Luau/Roblox background, currently learnin
 
 Live: https://budioustheiii.github.io/webpage/
 
+> [!IMPORTANT]
+> Accepting Merge/PRs to update ./public/api/v1/data.json to further expand the list of blocked UGCS.
+
 ## Other projects
 
 - [Roblox UGC Blocker](./roblock/readme.md) - a collection of blocked Roblox UGC avatar item IDs, with the reason for each and a script to use them in your game.
