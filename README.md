@@ -4,25 +4,22 @@ Personal developer portfolio for Bud - Luau/Roblox background, currently learnin
 
 Live: https://budioustheiii.github.io/webpage/
 
+## Other projects
+
+- [Roblox UGC Blocker](./roblock/readme.md) - a collection of blocked Roblox UGC avatar item IDs, with the reason for each and a script to use them in your game.
+
 ## Editing content
 
 All written content is data, not markup:
 
 | File | What's in it |
 | --- | --- |
-| `content.config.ts` | Every section: experience, "What I'm Doing", the journey timeline, electronics, engineering principles |
-| `site.config.ts` | Name, role, links, the profile-card tabs, nav items, music |
+| `content.config.ts` | The four sections: now, skills, journey, electronics |
+| `site.config.ts` | Name, role, links, nav items, hero video, music |
 
 When your focus changes, update `content.now` (and bump `content.now.updated`).
-Status badges:
 
-| Status | Meaning |
-| --- | --- |
-| `experienced` | Real, sustained experience |
-| `learning` | Actively learning and building with it right now |
-| `used` | Have written real code with it |
-| `exploring` | Still getting familiar with it |
-| `future` | An ambition, not something done yet |
+The hero video and its still image are `public/cutscene.mp4` and `public/cutscene-poster.jpg`. If you replace the video, set `video.start` and `video.end` in `site.config.ts` and export the frame at `end` as the still.
 
 ## Development
 
@@ -33,4 +30,4 @@ npm run build    # typecheck + production build into dist/
 npm run preview  # serve the production build
 ```
 
-The page is rendered to static HTML at build time (`src/render.ts`, `src/sections.ts`); the only client-side JavaScript is the snow backdrop, music player, nav highlighting and scroll reveals. Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+The page is rendered to static HTML at build time (`src/render.ts`). Client-side JavaScript covers the first-visit entrance (`entrance.ts`), the looping hero video (`video.ts`), the music (`music.ts`) and nav highlighting (`nav.ts`). Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
